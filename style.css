@@ -1,0 +1,283 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #151515;
+    font-family: Arial, sans-serif;
+}
+
+.console {
+    width: 360px;
+    max-width: 95vw;
+    padding: 25px 20px;
+    background: linear-gradient(145deg, #e5e5e5, #999);
+    border: 5px solid #555;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px #000;
+}
+
+h1 {
+    color: #222;
+    font-size: 27px;
+    margin: 5px;
+    font-weight: 900;
+}
+
+.subtitle {
+    color: #333;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.screen {
+    position: relative;
+    background: #a8bd75;
+    border: 8px solid #333;
+    border-radius: 8px;
+    padding: 5px;
+    box-shadow: inset 0 0 15px #536b36;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: bold;
+    color: #25341b;
+    padding: 5px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+#message {
+    position: absolute;
+    inset: 35px 5px 5px;
+    background: #a8bd75eF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #26371b;
+}
+
+#message h2 {
+    font-size: 22px;
+}
+
+#message p {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+button {
+    border: 2px solid #222;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #333;
+    color: white;
+}
+
+button:active {
+    transform: scale(.94);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.controls button {
+    width: 85px;
+    height: 55px;
+    font-size: 25px;
+    background: #333;
+}
+
+#restart {
+    background: #444;
+}
+
+.footer {
+    font-size: 10px;
+    color: #333;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+/* ===== Tempo, nome e ranking ===== */
+#message {
+    gap: 6px;
+    padding: 8px;
+    overflow-y: auto;
+}
+
+#message h2 {
+    margin: 0;
+}
+
+#message p {
+    margin: 0;
+}
+
+#playerName {
+    width: 70%;
+    padding: 8px;
+    border: 2px solid #26371b;
+    border-radius: 6px;
+    background: #d2e39d;
+    color: #26371b;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#playerName::placeholder {
+    color: #26371b99;
+}
+
+#rankBox {
+    width: 90%;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+#rankBox h3 {
+    margin: 4px 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#rankList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#rankList li {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 4px;
+    border-bottom: 1px dashed #26371b66;
+}
+
+#rankList li.new {
+    background: #26371b;
+    color: #d2e39d;
+}
+
+#rankList .empty {
+    justify-content: center;
+    border: none;
+}
+
+/* ===== Menu entre jogos ===== */
+.nav {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.nav a {
+    padding: 6px 12px;
+    border: 2px solid #222;
+    border-radius: 8px;
+    background: #444;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav a.on {
+    background: #a8bd75;
+    color: #26371b;
+}
+
+canvas.tall {
+    width: 62%;
+    margin: 0 auto;
+}
+
+.controls.many button {
+    width: 62px;
+    height: 50px;
+    font-size: 20px;
+}
+
+#clearRank {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: 10px;
+    background: #7a2b2b;
+}
+
+/* ===== Som e Batalha Naval ===== */
+.nav button {
+    padding: 4px 10px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 2px;
+    padding: 4px;
+}
+
+.board div {
+    aspect-ratio: 1;
+    background: #9db26b;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #26371b;
+}
+
+#enemy div {
+    cursor: pointer;
+}
+
+.board .miss::after { content: "•"; }
+.board .hit { background: #26351d; color: #d2e39d; }
+.board .hit::after { content: "✖"; }
+.board .sunk { background: #7a2b2b; }
+.board .ship { background: #526b38; }
+
+.board.mini {
+    width: 50%;
+    margin: 0 auto;
+    gap: 1px;
+}
+
+.board.mini div {
+    font-size: 8px;
+}
+
+.tag {
+    margin: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #25341b;
+}

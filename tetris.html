@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Game - Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="console">
+    <h1>BRICK GAME</h1>
+    <p class="subtitle">TETRIS</p>
+    <nav class="nav"><a href="index.html">CARRO</a><a class="on" href="tetris.html">TETRIS</a><a href="batalha.html">NAVAL</a></nav>
+
+    <div class="screen">
+        <div class="info">
+            <span>SCORE: <span id="score">0</span></span>
+            <span>LINHAS: <span id="lines">0</span></span>
+            <span>BEST: <span id="best">0</span></span>
+        </div>
+        <canvas id="game" class="tall" width="200" height="400"></canvas>
+        <div id="message">
+            <h2 id="msgTitle">TETRIS</h2>
+            <p id="msgText">COMPLETE AS LINHAS!</p>
+            <button id="start">START</button>
+        </div>
+    </div>
+
+    <div class="controls many">
+        <button id="left">◀</button>
+        <button id="rotate">↻</button>
+        <button id="down">▼</button>
+        <button id="right">▶</button>
+    </div>
+    <button id="restart">REINICIAR</button>
+    <p class="footer">SETAS / WASD</p>
+</div>
+<script src="sound.js"></script>
+<script src="tetris.js"></script>
+</body>
+</html>

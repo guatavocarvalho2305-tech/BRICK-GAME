@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Game - Batalha Naval</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="console">
+    <h1>BRICK GAME</h1>
+    <p class="subtitle">BATALHA NAVAL</p>
+    <nav class="nav"><a href="index.html">CARRO</a><a href="tetris.html">TETRIS</a><a class="on" href="batalha.html">NAVAL</a></nav>
+
+    <div class="screen">
+        <div class="info">
+            <span>INIM.: <span id="enemyLeft">4</span></span>
+            <span>SEUS: <span id="mineLeft">4</span></span>
+            <span>VIT.: <span id="wins">0</span></span>
+        </div>
+        <div id="enemy" class="board"></div>
+        <p class="tag" id="status">SUA VEZ: ATIRE!</p>
+        <div id="mine" class="board mini"></div>
+        <p class="tag">SEU MAR</p>
+        <div id="message">
+            <h2 id="msgTitle">BATALHA NAVAL</h2>
+            <p id="msgText">AFUNDE A FROTA INIMIGA!</p>
+            <button id="start">START</button>
+        </div>
+    </div>
+
+    <button id="restart" style="margin-top:20px">REINICIAR</button>
+    <p class="footer">TOQUE NO MAR INIMIGO</p>
+</div>
+<script src="sound.js"></script>
+<script src="batalha.js"></script>
+</body>
+</html>
